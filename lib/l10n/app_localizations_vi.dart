@@ -408,7 +408,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learningHubTitle => 'Trung tâm học tập';
 
   @override
-  String get categoryCoaching => 'Kỹ thuật';
+  String get categoryFootwork => 'Bộ chân';
+
+  @override
+  String get categoryTechnique => 'Kỹ thuật';
 
   @override
   String get categoryTactics => 'Chiến thuật';
@@ -445,4 +448,40 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get sequenceExitConfirm =>
       'Thoát chế độ trình tự? Tất cả các bước đã lưu sẽ bị xóa.';
+
+  @override
+  String get splitStep => 'Bước tách (split step)';
+
+  @override
+  String get splitStepHelp =>
+      'Trước mỗi cú đánh được đọc, bật nhẹ và tiếp đất bằng cả hai chân, gối hơi khuỵu, rồi đẩy người về phía góc sân. Quay về giữa sân sau mỗi cú đánh.';
+
+  @override
+  String get watchSplitStepVideo => 'Xem cách làm (video)';
+
+  @override
+  String get moreFootworkVideos => 'Thêm video';
+
+  @override
+  String get filterAll => 'Tất cả';
+
+  @override
+  String get noResourcesMatch => 'Không có video nào phù hợp với bộ lọc.';
+
+  @override
+  String get filterCategories => 'Danh mục';
+
+  @override
+  String get filterLanguages => 'Ngôn ngữ';
+
+  @override
+  String get clearFilters => 'Xóa bộ lọc';
+
+  @override
+  String subtitlesAvailable(String languages) {
+    return 'Phụ đề do tác giả cung cấp: $languages';
+  }
+
+  @override
+  String get linkOpenFailed => 'Không thể mở liên kết.';
 }

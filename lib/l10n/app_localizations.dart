@@ -802,11 +802,17 @@ abstract class AppLocalizations {
   /// **'Learning Hub'**
   String get learningHubTitle;
 
-  /// Coaching resource category
+  /// Footwork resource category
   ///
   /// In en, this message translates to:
-  /// **'Coaching'**
-  String get categoryCoaching;
+  /// **'Footwork'**
+  String get categoryFootwork;
+
+  /// Technique (strokes, grips, serves) resource category
+  ///
+  /// In en, this message translates to:
+  /// **'Technique'**
+  String get categoryTechnique;
 
   /// Tactics resource category
   ///
@@ -873,6 +879,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exit sequence mode? All recorded steps will be discarded.'**
   String get sequenceExitConfirm;
+
+  /// Help dialog title for the split step technique
+  ///
+  /// In en, this message translates to:
+  /// **'Split step'**
+  String get splitStep;
+
+  /// Help dialog explanation of the split step
+  ///
+  /// In en, this message translates to:
+  /// **'Before each called shot, do a small hop and land on both feet with knees bent, then push off toward the corner. Return to the center after every shot.'**
+  String get splitStepHelp;
+
+  /// Button that opens a split step tutorial video
+  ///
+  /// In en, this message translates to:
+  /// **'Watch how (video)'**
+  String get watchSplitStepVideo;
+
+  /// Help dialog action that opens the Learning Hub
+  ///
+  /// In en, this message translates to:
+  /// **'More videos'**
+  String get moreFootworkVideos;
+
+  /// Filter chip that clears a Learning Hub filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// Learning Hub empty state when filters hide everything
+  ///
+  /// In en, this message translates to:
+  /// **'No videos match these filters.'**
+  String get noResourcesMatch;
+
+  /// Label above the Learning Hub category filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get filterCategories;
+
+  /// Label above the Learning Hub language filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get filterLanguages;
+
+  /// Button that resets all Learning Hub filters
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// Tooltip on the CC icon listing creator-uploaded subtitle languages
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles by the creator: {languages}'**
+  String subtitlesAvailable(String languages);
+
+  /// SnackBar when no app can open an external link
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link.'**
+  String get linkOpenFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/extensions/url_launcher_extension.dart';
 import '../../../../core/layout/responsive_center.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/learning_resource.dart';
@@ -14,12 +14,29 @@ class LearningHubScreen extends StatefulWidget {
 class _LearningHubScreenState extends State<LearningHubScreen> {
   List<LearningResource>? _resources;
 
+  LearningCategory? _category;
+  String? _language;
+
+  /// Web loads flag/CJK fonts late; rebuilding the chips re-measures labels.
+  int _fontsGeneration = 0;
+
   @override
   void initState() {
     super.initState();
+    PaintingBinding.instance.systemFonts.addListener(_onFontsChanged);
     loadLearningResources().then((resources) {
       if (mounted) setState(() => _resources = resources);
     });
+  }
+
+  @override
+  void dispose() {
+    PaintingBinding.instance.systemFonts.removeListener(_onFontsChanged);
+    super.dispose();
+  }
+
+  void _onFontsChanged() {
+    if (mounted) setState(() => _fontsGeneration++);
   }
 
   @override
@@ -31,14 +48,187 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
       appBar: AppBar(title: Text(l10n.learningHubTitle), centerTitle: true),
       body: resources == null
           ? const Center(child: CircularProgressIndicator())
-          : ResponsiveCenter(
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                itemCount: resources.length,
-                itemBuilder: (context, index) =>
-                    _ResourceCard(resource: resources[index]),
+          : _buildList(context, l10n, resources),
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<LearningResource> resources,
+  ) {
+    final categories = LearningCategory.values
+        .where((c) => resources.any((r) => r.category == c))
+        .toList();
+    final languages = learningLanguages.keys
+        .where((code) => resources.any((r) => r.language == code))
+        .toList();
+
+    final visible = resources
+        .where((r) => _category == null || r.category == _category)
+        .where((r) => _language == null || r.language == _language)
+        .toList();
+
+    return ListView(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      children: [
+        ResponsiveCenter(child: _FilterLabel(l10n.filterCategories)),
+        ResponsiveCenter(
+          child: _ChipRow(
+            key: ValueKey(('categories', _fontsGeneration)),
+            children: [
+              ChoiceChip(
+                label: Text(l10n.filterAll),
+                selected: _category == null,
+                onSelected: (_) => setState(() => _category = null),
+              ),
+              for (final category in categories)
+                ChoiceChip(
+                  label: Text(_categoryLabel(l10n, category)),
+                  selected: _category == category,
+                  onSelected: (selected) =>
+                      setState(() => _category = selected ? category : null),
+                ),
+            ],
+          ),
+        ),
+        ResponsiveCenter(child: _FilterLabel(l10n.filterLanguages)),
+        ResponsiveCenter(
+          child: _ChipRow(
+            key: ValueKey(('languages', _fontsGeneration)),
+            children: [
+              ChoiceChip(
+                label: Text(l10n.filterAll),
+                selected: _language == null,
+                onSelected: (_) => setState(() => _language = null),
+              ),
+              for (final code in languages)
+                ChoiceChip(
+                  label: Text(
+                    '${learningLanguages[code]!.flag} '
+                    '${learningLanguages[code]!.name}',
+                  ),
+                  selected: _language == code,
+                  onSelected: (selected) =>
+                      setState(() => _language = selected ? code : null),
+                ),
+            ],
+          ),
+        ),
+        ResponsiveCenter(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: TextButton.icon(
+                onPressed: _category == null && _language == null
+                    ? null
+                    : () => setState(() {
+                        _category = null;
+                        _language = null;
+                      }),
+                icon: const Icon(Icons.filter_alt_off_outlined),
+                label: Text(l10n.clearFilters),
               ),
             ),
+          ),
+        ),
+        if (visible.isEmpty)
+          ResponsiveCenter(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                l10n.noResourcesMatch,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
+        for (final category in LearningCategory.values)
+          ..._section(
+            _categoryLabel(l10n, category),
+            visible.where((r) => r.category == category),
+          ),
+      ],
+    );
+  }
+
+  List<Widget> _section(String title, Iterable<LearningResource> items) {
+    if (items.isEmpty) return const [];
+    return [
+      ResponsiveCenter(child: _SectionHeader(title)),
+      for (final resource in items)
+        ResponsiveCenter(child: _ResourceCard(resource: resource)),
+    ];
+  }
+
+  String _categoryLabel(AppLocalizations l10n, LearningCategory category) =>
+      switch (category) {
+        LearningCategory.footwork => l10n.categoryFootwork,
+        LearningCategory.technique => l10n.categoryTechnique,
+        LearningCategory.tactics => l10n.categoryTactics,
+        LearningCategory.fitness => l10n.categoryFitness,
+        LearningCategory.proMatches => l10n.categoryProMatches,
+      };
+}
+
+class _ChipRow extends StatelessWidget {
+  const _ChipRow({required this.children, super.key});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Row(spacing: 8, children: children),
+      ),
+    );
+  }
+}
+
+class _FilterLabel extends StatelessWidget {
+  const _FilterLabel(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.bold,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
     );
   }
 }
@@ -48,22 +238,20 @@ class _ResourceCard extends StatelessWidget {
 
   final LearningResource resource;
 
-  Future<void> _open() async {
-    final uri = Uri.parse(resource.url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final languageCode = Localizations.localeOf(context).languageCode;
+    final spokenLanguage = learningLanguages[resource.language];
+    final subtitleNames = resource.subtitles
+        .map((code) => learningLanguages[code]?.name)
+        .nonNulls
+        .join(', ');
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: InkWell(
-        onTap: _open,
+        onTap: () => context.openExternalUrl(resource.url),
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -77,7 +265,9 @@ class _ResourceCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
-                  Icons.play_circle_outline,
+                  resource.isChannel
+                      ? Icons.subscriptions_outlined
+                      : Icons.play_circle_outline,
                   color: cs.error,
                   size: 26,
                 ),
@@ -87,11 +277,36 @@ class _ResourceCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      resource.title,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            resource.title,
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        if (subtitleNames.isNotEmpty) ...[
+                          const SizedBox(width: 8),
+                          Tooltip(
+                            message: AppLocalizations.of(
+                              context,
+                            )!.subtitlesAvailable(subtitleNames),
+                            child: Icon(
+                              Icons.closed_caption_outlined,
+                              size: 20,
+                              color: cs.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                        if (spokenLanguage != null) ...[
+                          const SizedBox(width: 8),
+                          Tooltip(
+                            message: spokenLanguage.name,
+                            child: Text(spokenLanguage.flag),
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(

@@ -101,7 +101,8 @@
   "undoLabel": "Hoàn tác",
   "redoLabel": "Làm lại",
   "learningHubTitle": "Trung tâm học tập",
-  "categoryCoaching": "Kỹ thuật",
+  "categoryFootwork": "Bộ chân",
+  "categoryTechnique": "Kỹ thuật",
   "categoryTactics": "Chiến thuật",
   "categoryFitness": "Thể lực",
   "categoryProMatches": "Trận đấu chuyên nghiệp",
@@ -128,5 +129,16 @@
   "tacticalBoardHelpUndo": "Hoàn tác thao tác vẽ hoặc thay đổi điểm đánh dấu gần nhất.",
   "tacticalBoardHelpClear": "Đặt lại vị trí mặc định của người chơi và xóa mọi nét vẽ.",
   "tacticalBoardHelpSequence": "Nhấn biểu tượng phim để vào chế độ trình tự. Bảng hiện tại được lưu tự động là Bước 1. Vẽ mũi tên hoặc đường để minh họa nước đi tiếp theo, rồi nhấn Thêm bước — điểm đánh dấu và cầu giữ nguyên vị trí, tất cả nét vẽ được xóa để bạn vẽ lại cho bước mới. Nhấn vào thẻ bước để tải vị trí đó. Nhấn Phát để xem hoạt ảnh. Nhấn × để thoát.",
-  "tacticalBoardHelpShuttle": "Chọn công cụ cầu và nhấn vào bất kỳ vị trí nào trên sân để đặt cầu. Kéo để di chuyển. Cầu giữ nguyên vị trí khi bạn thêm bước mới."
+  "tacticalBoardHelpShuttle": "Chọn công cụ cầu và nhấn vào bất kỳ vị trí nào trên sân để đặt cầu. Kéo để di chuyển. Cầu giữ nguyên vị trí khi bạn thêm bước mới.",
+  "splitStep": "Bước tách (split step)",
+  "splitStepHelp": "Trước mỗi cú đánh được đọc, bật nhẹ và tiếp đất bằng cả hai chân, gối hơi khuỵu, rồi đẩy người về phía góc sân. Quay về giữa sân sau mỗi cú đánh.",
+  "watchSplitStepVideo": "Xem cách làm (video)",
+  "moreFootworkVideos": "Thêm video",
+  "filterAll": "Tất cả",
+  "noResourcesMatch": "Không có video nào phù hợp với bộ lọc.",
+  "filterCategories": "Danh mục",
+  "filterLanguages": "Ngôn ngữ",
+  "clearFilters": "Xóa bộ lọc",
+  "subtitlesAvailable": "Phụ đề do tác giả cung cấp: {languages}",
+  "linkOpenFailed": "Không thể mở liên kết."
 }

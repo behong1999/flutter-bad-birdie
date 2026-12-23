@@ -408,7 +408,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learningHubTitle => 'Learning Hub';
 
   @override
-  String get categoryCoaching => 'Coaching';
+  String get categoryFootwork => 'Footwork';
+
+  @override
+  String get categoryTechnique => 'Technique';
 
   @override
   String get categoryTactics => 'Tactics';
@@ -446,4 +449,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sequenceExitConfirm =>
       'Exit sequence mode? All recorded steps will be discarded.';
+
+  @override
+  String get splitStep => 'Split step';
+
+  @override
+  String get splitStepHelp =>
+      'Before each called shot, do a small hop and land on both feet with knees bent, then push off toward the corner. Return to the center after every shot.';
+
+  @override
+  String get watchSplitStepVideo => 'Watch how (video)';
+
+  @override
+  String get moreFootworkVideos => 'More videos';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get noResourcesMatch => 'No videos match these filters.';
+
+  @override
+  String get filterCategories => 'Categories';
+
+  @override
+  String get filterLanguages => 'Languages';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String subtitlesAvailable(String languages) {
+    return 'Subtitles by the creator: $languages';
+  }
+
+  @override
+  String get linkOpenFailed => 'Could not open the link.';
 }

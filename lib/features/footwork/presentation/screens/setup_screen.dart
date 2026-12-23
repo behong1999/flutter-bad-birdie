@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../core/extensions/l10n_extension.dart';
+import '../../../../core/extensions/navigator_extension.dart';
+import '../../../../core/extensions/url_launcher_extension.dart';
 import '../../../../core/layout/adaptive_scroll.dart';
 import '../../../../core/layout/floating_pane.dart';
 import '../../../../core/layout/responsive_breakpoint.dart';
+import '../../../learning_hub/presentation/screens/learning_hub_screen.dart';
 import '../../data/preset_repository.dart';
 import '../../domain/enums/shot_type.dart';
 import '../../domain/training_preset.dart';
@@ -13,6 +16,8 @@ import '../widgets/circular_stat.dart';
 import '../widgets/preset_list_sheet.dart';
 import '../widgets/save_preset_dialog.dart';
 import 'training_screen.dart';
+
+const _splitStepVideoUrl = 'https://www.youtube.com/watch?v=cpB5h2lzgrM';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key});
@@ -527,6 +532,20 @@ class _SetupScreenState extends State<SetupScreen> {
             children: [
               _helpLine(
                 ctx,
+                context.l10n.splitStep,
+                context.l10n.splitStepHelp,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  onPressed: () => ctx.openExternalUrl(_splitStepVideoUrl),
+                  icon: const Icon(Icons.play_circle_outline),
+                  label: Text(context.l10n.watchSplitStepVideo),
+                ),
+              ),
+              _helpLine(
+                ctx,
                 context.l10n.loadPreset,
                 context.l10n.loadPresetHelp,
                 icon: Icons.bookmark_outline,
@@ -559,6 +578,13 @@ class _SetupScreenState extends State<SetupScreen> {
           ),
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              context.push<void>(const LearningHubScreen());
+            },
+            child: Text(context.l10n.moreFootworkVideos),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(context.l10n.gotIt),

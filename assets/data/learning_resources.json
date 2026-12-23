@@ -1,8 +1,67 @@
 {
   "resources": [
     {
+      "title": "FeatherBaller: Footwork for Beginners",
+      "url": "https://www.youtube.com/watch?v=cpB5h2lzgrM",
+      "category": "footwork",
+      "language": "en",
+      "subtitles": ["en", "de", "vi", "ja", "zh", "ko", "id", "ms"],
+      "descriptions": {
+        "en": "Split step, the 6 corners and recovery — the movements this app's footwork drill trains.",
+        "de": "Split-Step, die 6 Ecken und die Rückkehr zur Mitte — genau die Bewegungen, die das Beinarbeitstraining der App übt.",
+        "vi": "Bước tách (split step), 6 góc sân và về giữa — đúng những động tác mà bài tập di chuyển của ứng dụng luyện tập."
+      }
+    },
+    {
+      "title": "Hoshina Training Studio: Split Step Analysis",
+      "url": "https://www.youtube.com/watch?v=V7DOBVKytRM",
+      "category": "footwork",
+      "language": "ja",
+      "subtitles": ["en", "de", "vi", "ja", "zh", "ko", "id", "ms"],
+      "descriptions": {
+        "en": "In-depth look at split-step timing and posture, explained with sports science.",
+        "de": "Detaillierte Analyse von Timing und Haltung beim Split-Step, sportwissenschaftlich erklärt.",
+        "vi": "Phân tích chuyên sâu về thời điểm và tư thế của bước tách (split step) theo khoa học thể thao."
+      }
+    },
+    {
+      "title": "JAHO Badminton: Eight Footwork Steps",
+      "url": "https://www.youtube.com/watch?v=0E6mm6PgeY4",
+      "category": "footwork",
+      "language": "en",
+      "descriptions": {
+        "en": "Eight footwork steps to move faster on court.",
+        "de": "Acht Schrittfolgen, um dich schneller auf dem Feld zu bewegen.",
+        "vi": "Tám bước di chuyển giúp bạn di chuyển nhanh hơn trên sân."
+      }
+    },
+    {
+      "title": "Viktor Axelsen: Footwork Exercises at Home",
+      "url": "https://www.youtube.com/watch?v=tYXDYHzpfOU",
+      "category": "footwork",
+      "language": "en",
+      "descriptions": {
+        "en": "Beginner footwork exercises you can do at home, from the Olympic champion.",
+        "de": "Beinarbeitsübungen für Anfänger für zu Hause, vom Olympiasieger.",
+        "vi": "Bài tập di chuyển cho người mới tập tại nhà, từ nhà vô địch Olympic."
+      }
+    },
+    {
+      "title": "VN Badminton: Bộ Cầu Lông Cơ Bản",
+      "url": "https://www.youtube.com/watch?v=iULiKhJKlQg",
+      "category": "footwork",
+      "language": "vi",
+      "descriptions": {
+        "en": "Basic badminton footwork with correct technique, part 1.",
+        "de": "Grundlegende Beinarbeit mit korrekter Technik, Teil 1.",
+        "vi": "Bộ chân cầu lông cơ bản đúng kỹ thuật, phần 1."
+      }
+    },
+    {
       "title": "Shuttle Life",
       "url": "https://www.youtube.com/@ShuttleLife",
+      "category": "technique",
+      "language": "en",
       "descriptions": {
         "en": "Step-by-step technique breakdowns for all skill levels.",
         "de": "Schritt-für-Schritt Technikanalysen für alle Spielstärken.",
@@ -12,6 +71,8 @@
     {
       "title": "Tobias Wadenka",
       "url": "https://www.youtube.com/@tobiaswadenka8435",
+      "category": "technique",
+      "language": "en",
       "descriptions": {
         "en": "Technical and tactical tutorials from a professional coach and former international player.",
         "de": "Technik- und Taktiktutorials von einem Profitrainer und ehemaligen Nationalspieler.",
@@ -21,6 +82,8 @@
     {
       "title": "Badminton Insight",
       "url": "https://www.youtube.com/@BadmintonInsight",
+      "category": "tactics",
+      "language": "en",
       "descriptions": {
         "en": "Tactical coaching from Greg and Jenny Mairs, former world-ranked professional players.",
         "de": "Taktikcoaching von Greg und Jenny Mairs, ehemaligen Weltranglisten-Profis.",
@@ -30,6 +93,8 @@
     {
       "title": "Badminton Famly",
       "url": "https://www.youtube.com/@BadmintonFamly",
+      "category": "technique",
+      "language": "en",
       "descriptions": {
         "en": "Coaching by Thomas Laybourn — former World Champion, 2× European Gold medallist, and full-time professional coach in Denmark.",
         "de": "Coaching von Thomas Laybourn — ehemaliger Weltmeister, 2× Europameister und hauptberuflicher Profitrainer in Dänemark.",
@@ -39,6 +104,8 @@
     {
       "title": "Ding Ding Badminton",
       "url": "https://www.youtube.com/@dingdingbadminton777",
+      "category": "proMatches",
+      "language": "en",
       "descriptions": {
         "en": "Close-up match footage — one of the best views of professional rallies you will find.",
         "de": "Nahaufnahmen von Matches — einer der besten Blickwinkel auf professionelle Ballwechsel.",
@@ -48,6 +115,8 @@
     {
       "title": "Đỗ Tuấn Đức",
       "url": "https://www.youtube.com/@DoTuanDucChannel",
+      "category": "technique",
+      "language": "vi",
       "descriptions": {
         "en": "Official channel of Vietnamese professional player Đỗ Tuấn Đức — sharing badminton knowledge for all levels.",
         "de": "Offizieller Kanal des vietnamesischen Profispielers Đỗ Tuấn Đức — Badmintonwissen für alle Levels.",
@@ -57,6 +126,8 @@
     {
       "title": "Zheng Siwei",
       "url": "https://www.youtube.com/@Zhengsiwei0226",
+      "category": "proMatches",
+      "language": "zh",
       "descriptions": {
         "en": "Personal diary channel from world number one Zheng Siwei — training, match analysis, and life as a professional.",
         "de": "Persönlicher Tagebuch-Kanal von Weltranglistenerster Zheng Siwei — Training, Matchanalyse und das Leben als Profi.",
@@ -66,6 +137,8 @@
     {
       "title": "Wonderplay",
       "url": "https://www.youtube.com/@Wonderplay",
+      "category": "technique",
+      "language": "ko",
       "descriptions": {
         "en": "Unique badminton content with Korean legend Lee Yong Dae — unlike anything else in the world.",
         "de": "Einzigartiger Badminton-Content mit der koreanischen Legende Lee Yong Dae.",
