@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/layout/responsive_center.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/models/board_element.dart';
-import '../../domain/models/draw_tool.dart';
+import '../../domain/models/board_tool.dart';
 import '../painters/board_painter.dart';
 import '../painters/court_painter.dart';
 import '../widgets/board_toolbar.dart';
@@ -88,7 +88,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
   bool _draggingShuttle = false;
   Offset? _lastDragNorm;
 
-  var _tool = DrawTool.pencil;
+  var _tool = BoardTool.pencil;
   Color _color = _strokeColors.first;
   var _courtSize = Size.zero;
 
@@ -309,7 +309,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
 
     _draggingMarkerId = null;
     switch (_tool) {
-      case DrawTool.pencil:
+      case BoardTool.pencil:
         setState(
           () => _currentStroke = FreehandStroke(
             points: [norm],
@@ -317,12 +317,12 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
             strokeWidth: _strokeWidth,
           ),
         );
-      case DrawTool.arrow:
+      case BoardTool.arrow:
         setState(() {
           _arrowStart = norm;
           _arrowCurrent = norm;
         });
-      case DrawTool.shuttle:
+      case BoardTool.shuttle:
         _saveHistory();
         setState(() {
           _elements = [
@@ -368,7 +368,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
     }
 
     switch (_tool) {
-      case DrawTool.pencil:
+      case BoardTool.pencil:
         if (_currentStroke == null) return;
         setState(
           () => _currentStroke = _currentStroke!.withPoints([
@@ -376,9 +376,9 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
             norm,
           ]),
         );
-      case DrawTool.arrow:
+      case BoardTool.arrow:
         if (_arrowStart != null) setState(() => _arrowCurrent = norm);
-      case DrawTool.shuttle:
+      case BoardTool.shuttle:
         break;
     }
   }
@@ -401,7 +401,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
     }
 
     switch (_tool) {
-      case DrawTool.pencil:
+      case BoardTool.pencil:
         final stroke = _currentStroke;
         if (stroke == null || stroke.points.length < 2) {
           setState(() => _currentStroke = null);
@@ -412,7 +412,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
           _elements = [..._elements, stroke];
           _currentStroke = null;
         });
-      case DrawTool.arrow:
+      case BoardTool.arrow:
         final start = _arrowStart;
         final end = _arrowCurrent;
         if (start != null && end != null) {
@@ -445,7 +445,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
           _arrowStart = null;
           _arrowCurrent = null;
         });
-      case DrawTool.shuttle:
+      case BoardTool.shuttle:
         break;
     }
   }
@@ -498,7 +498,7 @@ class _TacticalBoardScreenState extends State<TacticalBoardScreen> {
       TapGestureRecognizer.new,
       (recognizer) {
         recognizer.onTapUp = (details) {
-          if (_tool != DrawTool.shuttle) return;
+          if (_tool != BoardTool.shuttle) return;
           final norm = _normalize(details.localPosition);
           _saveHistory();
           setState(() {

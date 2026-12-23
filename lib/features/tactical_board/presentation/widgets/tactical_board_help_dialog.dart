@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/extensions/l10n_extension.dart';
-import '../../domain/models/draw_tool.dart';
+import '../../domain/models/board_tool.dart';
+import 'board_tool_icon.dart';
 
 class TacticalBoardHelpDialog extends StatelessWidget {
   const TacticalBoardHelpDialog({super.key});
@@ -34,19 +35,17 @@ class TacticalBoardHelpDialog extends StatelessWidget {
               body: l10n.tacticalBoardHelpMarkers,
             ),
             _HelpRow(
-              icon: Icon(DrawTool.pencil.icon),
+              icon: BoardTool.pencil.icon,
               title: l10n.toolPencil,
               body: l10n.tacticalBoardHelpPencil,
             ),
             _HelpRow(
-              icon: Icon(DrawTool.arrow.icon),
+              icon: BoardTool.arrow.icon,
               title: l10n.toolArrow,
               body: l10n.tacticalBoardHelpArrow,
             ),
             _HelpRow(
-              icon: const ImageIcon(
-                AssetImage('assets/images/shuttlecock.png'),
-              ),
+              icon: BoardTool.shuttle.icon,
               title: l10n.toolShuttle,
               body: l10n.tacticalBoardHelpShuttle,
             ),

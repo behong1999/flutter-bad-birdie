@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/models/draw_tool.dart';
+import '../../domain/models/board_tool.dart';
+import 'board_tool_icon.dart';
 
 class BoardToolbar extends StatelessWidget {
   const BoardToolbar({
@@ -17,12 +18,12 @@ class BoardToolbar extends StatelessWidget {
     super.key,
   });
 
-  final DrawTool activeTool;
+  final BoardTool activeTool;
   final Color activeColor;
   final bool canUndo;
   final bool canRedo;
   final List<Color> strokeColors;
-  final ValueChanged<DrawTool> onToolSelected;
+  final ValueChanged<BoardTool> onToolSelected;
   final ValueChanged<Color> onColorSelected;
   final VoidCallback onUndo;
   final VoidCallback onRedo;
@@ -32,10 +33,10 @@ class BoardToolbar extends StatelessWidget {
   static const _buttonPadding = EdgeInsets.zero;
   static const _iconSize = 20.0;
 
-  String _toolTooltip(DrawTool tool, AppLocalizations l10n) => switch (tool) {
-    DrawTool.pencil => l10n.toolPencil,
-    DrawTool.arrow => l10n.toolArrow,
-    DrawTool.shuttle => l10n.toolShuttle,
+  String _toolTooltip(BoardTool tool, AppLocalizations l10n) => switch (tool) {
+    BoardTool.pencil => l10n.toolPencil,
+    BoardTool.arrow => l10n.toolArrow,
+    BoardTool.shuttle => l10n.toolShuttle,
   };
 
   @override
@@ -52,17 +53,13 @@ class BoardToolbar extends StatelessWidget {
           child: Row(
             children: [
               // Tool selection
-              ...DrawTool.values.map((tool) {
+              ...BoardTool.values.map((tool) {
                 final active = tool == activeTool;
                 return IconButton(
                   constraints: _buttonConstraints,
                   padding: _buttonPadding,
                   iconSize: _iconSize,
-                  icon: tool == DrawTool.shuttle
-                      ? const ImageIcon(
-                          AssetImage('assets/images/shuttlecock.png'),
-                        )
-                      : Icon(tool.icon),
+                  icon: tool.icon,
                   color: active ? cs.primary : cs.onSurfaceVariant,
                   style: active
                       ? IconButton.styleFrom(
