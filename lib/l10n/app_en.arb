@@ -517,8 +517,6 @@
   "@categoryFitness": { "description": "Fitness resource category" },
   "categoryProMatches": "Pro Matches",
   "@categoryProMatches": { "description": "Pro matches resource category" },
-  "openLink": "Open",
-  "@openLink": { "description": "Button to open an external link" },
   "sequenceMode": "Sequence",
   "@sequenceMode": { "description": "Toggle button to enter/exit step-sequence mode on the tactical board" },
   "addStep": "Add Step",
@@ -560,5 +558,9 @@
     "placeholders": { "languages": { "type": "String" } }
   },
   "linkOpenFailed": "Could not open the link.",
-  "@linkOpenFailed": { "description": "SnackBar when no app can open an external link" }
+  "@linkOpenFailed": { "description": "SnackBar when no app can open an external link" },
+  "learningHubLoadFailed": "Could not load the videos.",
+  "@learningHubLoadFailed": { "description": "Learning Hub error when the resource list fails to load" },
+  "tryAgain": "Try again",
+  "@tryAgain": { "description": "Button that retries a failed action" }
 }

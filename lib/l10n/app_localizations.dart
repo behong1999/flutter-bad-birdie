@@ -832,12 +832,6 @@ abstract class AppLocalizations {
   /// **'Pro Matches'**
   String get categoryProMatches;
 
-  /// Button to open an external link
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get openLink;
-
   /// Toggle button to enter/exit step-sequence mode on the tactical board
   ///
   /// In en, this message translates to:
@@ -945,6 +939,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the link.'**
   String get linkOpenFailed;
+
+  /// Learning Hub error when the resource list fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the videos.'**
+  String get learningHubLoadFailed;
+
+  /// Button that retries a failed action
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

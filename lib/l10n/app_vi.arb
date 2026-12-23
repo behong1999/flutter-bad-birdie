@@ -106,7 +106,6 @@
   "categoryTactics": "Chiến thuật",
   "categoryFitness": "Thể lực",
   "categoryProMatches": "Trận đấu chuyên nghiệp",
-  "openLink": "Mở",
   "sequenceMode": "Trình tự",
   "addStep": "Thêm bước",
   "playSequence": "Phát",
@@ -140,5 +139,7 @@
   "filterLanguages": "Ngôn ngữ",
   "clearFilters": "Xóa bộ lọc",
   "subtitlesAvailable": "Phụ đề do tác giả cung cấp: {languages}",
-  "linkOpenFailed": "Không thể mở liên kết."
+  "linkOpenFailed": "Không thể mở liên kết.",
+  "learningHubLoadFailed": "Không thể tải danh sách video.",
+  "tryAgain": "Thử lại"
 }

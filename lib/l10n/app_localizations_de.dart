@@ -426,9 +426,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get categoryProMatches => 'Profi-Spiele';
 
   @override
-  String get openLink => 'Öffnen';
-
-  @override
   String get sequenceMode => 'Sequenz';
 
   @override
@@ -488,4 +485,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkOpenFailed => 'Der Link konnte nicht geöffnet werden.';
+
+  @override
+  String get learningHubLoadFailed =>
+      'Die Videos konnten nicht geladen werden.';
+
+  @override
+  String get tryAgain => 'Erneut versuchen';
 }

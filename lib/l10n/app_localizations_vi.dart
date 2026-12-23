@@ -423,9 +423,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get categoryProMatches => 'Trận đấu chuyên nghiệp';
 
   @override
-  String get openLink => 'Mở';
-
-  @override
   String get sequenceMode => 'Trình tự';
 
   @override
@@ -484,4 +481,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get linkOpenFailed => 'Không thể mở liên kết.';
+
+  @override
+  String get learningHubLoadFailed => 'Không thể tải danh sách video.';
+
+  @override
+  String get tryAgain => 'Thử lại';
 }

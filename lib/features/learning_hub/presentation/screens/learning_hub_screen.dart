@@ -5,7 +5,10 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/learning_resource.dart';
 
 class LearningHubScreen extends StatefulWidget {
-  const LearningHubScreen({super.key});
+  const LearningHubScreen({this.initialCategory, super.key});
+
+  /// Category filter selected when the screen opens; null shows all.
+  final LearningCategory? initialCategory;
 
   @override
   State<LearningHubScreen> createState() => _LearningHubScreenState();
@@ -13,8 +16,9 @@ class LearningHubScreen extends StatefulWidget {
 
 class _LearningHubScreenState extends State<LearningHubScreen> {
   List<LearningResource>? _resources;
+  bool _loadFailed = false;
 
-  LearningCategory? _category;
+  late LearningCategory? _category = widget.initialCategory;
   String? _language;
 
   /// Web loads flag/CJK fonts late; rebuilding the chips re-measures labels.
@@ -24,9 +28,24 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
   void initState() {
     super.initState();
     PaintingBinding.instance.systemFonts.addListener(_onFontsChanged);
-    loadLearningResources().then((resources) {
+    _load();
+  }
+
+  void _retry() {
+    setState(() => _loadFailed = false);
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final resources = await loadLearningResources();
       if (mounted) setState(() => _resources = resources);
-    });
+    } catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stackTrace),
+      );
+      if (mounted) setState(() => _loadFailed = true);
+    }
   }
 
   @override
@@ -46,9 +65,37 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.learningHubTitle), centerTitle: true),
-      body: resources == null
+      body: _loadFailed
+          ? _buildLoadError(context, l10n)
+          : resources == null
           ? const Center(child: CircularProgressIndicator())
           : _buildList(context, l10n, resources),
+    );
+  }
+
+  Widget _buildLoadError(BuildContext context, AppLocalizations l10n) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.learningHubLoadFailed,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.tonalIcon(
+              onPressed: _retry,
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.tryAgain),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

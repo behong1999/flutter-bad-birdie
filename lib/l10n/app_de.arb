@@ -122,7 +122,6 @@
   "categoryTactics": "Taktik",
   "categoryFitness": "Fitness",
   "categoryProMatches": "Profi-Spiele",
-  "openLink": "Öffnen",
   "sequenceMode": "Sequenz",
   "addStep": "Schritt hinzufügen",
   "playSequence": "Abspielen",
@@ -140,5 +139,7 @@
   "filterLanguages": "Sprachen",
   "clearFilters": "Filter zurücksetzen",
   "subtitlesAvailable": "Untertitel vom Ersteller: {languages}",
-  "linkOpenFailed": "Der Link konnte nicht geöffnet werden."
+  "linkOpenFailed": "Der Link konnte nicht geöffnet werden.",
+  "learningHubLoadFailed": "Die Videos konnten nicht geladen werden.",
+  "tryAgain": "Erneut versuchen"
 }

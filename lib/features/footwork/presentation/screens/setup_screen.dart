@@ -8,6 +8,7 @@ import '../../../../core/extensions/url_launcher_extension.dart';
 import '../../../../core/layout/adaptive_scroll.dart';
 import '../../../../core/layout/floating_pane.dart';
 import '../../../../core/layout/responsive_breakpoint.dart';
+import '../../../learning_hub/domain/learning_resource.dart';
 import '../../../learning_hub/presentation/screens/learning_hub_screen.dart';
 import '../../data/preset_repository.dart';
 import '../../domain/enums/shot_type.dart';
@@ -539,7 +540,10 @@ class _SetupScreenState extends State<SetupScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: TextButton.icon(
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  onPressed: () => ctx.openExternalUrl(_splitStepVideoUrl),
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    context.openExternalUrl(_splitStepVideoUrl);
+                  },
                   icon: const Icon(Icons.play_circle_outline),
                   label: Text(context.l10n.watchSplitStepVideo),
                 ),
@@ -581,7 +585,11 @@ class _SetupScreenState extends State<SetupScreen> {
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
-              context.push<void>(const LearningHubScreen());
+              context.push<void>(
+                const LearningHubScreen(
+                  initialCategory: LearningCategory.footwork,
+                ),
+              );
             },
             child: Text(context.l10n.moreFootworkVideos),
           ),
