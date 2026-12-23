@@ -56,6 +56,7 @@ Do not recommend random changes without explaining what each change is intended 
 ## Testing and verification
 
 - Add or update tests when the change affects behavior.
+- Keep tests few: add one only when it protects data or behavior that can break without a visible sign (e.g. asset JSON, filters, parsing). Do not test pure layout or visual details; check those by eye.
 - Include normal cases, important edge cases, and failure cases when relevant.
 - State the exact commands that should be used for formatting, static analysis, building, and testing.
 - Run available checks when tools permit it.
