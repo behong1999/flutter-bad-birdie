@@ -25,91 +25,101 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ResponsiveCenter(
-        maxWidth: 840,
-        child: ListView(
-          padding: EdgeInsets.only(
-            top: 16,
-            bottom: 16,
-            left: context.isPhoneWidth ? 0 : 8,
-            right: context.isPhoneWidth ? 0 : 8,
-          ),
-          physics: const ClampingScrollPhysics(),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.sports_tennis,
-                          size: context.responsiveValue(
-                            phone: 32,
-                            tablet: 36,
-                            desktop: 40,
+      // ListView is full width so its scrollbar sits at the screen edge.
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        physics: const ClampingScrollPhysics(),
+        children: [
+          ResponsiveCenter(
+            maxWidth: 840,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.isPhoneWidth ? 0 : 8,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.sports_tennis,
+                                size: context.responsiveValue(
+                                  phone: 32,
+                                  tablet: 36,
+                                  desktop: 40,
+                                ),
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  context.l10n.welcomeTitle,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall
+                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
                           ),
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            context.l10n.welcomeTitle,
-                            style: Theme.of(context).textTheme.headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
+                          const SizedBox(height: 12),
+                          Text(
+                            context.l10n.welcomeDescription,
+                            style: Theme.of(context).textTheme.bodyMedium,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      context.l10n.welcomeDescription,
-                      style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    context.l10n.trainingFeatures,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 16),
+                  _FeatureGrid(
+                    children: [
+                      _buildFeatureCard(
+                        context,
+                        icon: Icons.directions_run,
+                        title: context.l10n.footworkTraining,
+                        description: context.l10n.footworkDescription,
+                        color: Theme.of(context).colorScheme.primary,
+                        onTap: () => context.push<void>(const SetupScreen()),
+                      ),
+                      _buildFeatureCard(
+                        context,
+                        icon: Icons.messenger_outline_sharp,
+                        title: context.l10n.tacticalBoard,
+                        description: context.l10n.tacticalDescription,
+                        color: Theme.of(context).colorScheme.secondary,
+                        onTap: () =>
+                            context.push<void>(const TacticalBoardScreen()),
+                      ),
+                      _buildFeatureCard(
+                        context,
+                        icon: Icons.school,
+                        title: context.l10n.learningHub,
+                        description: context.l10n.learningDescription,
+                        color: Theme.of(context).colorScheme.tertiary,
+                        onTap: () =>
+                            context.push<void>(const LearningHubScreen()),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 24),
-            Text(
-              context.l10n.trainingFeatures,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            _FeatureGrid(
-              children: [
-                _buildFeatureCard(
-                  context,
-                  icon: Icons.directions_run,
-                  title: context.l10n.footworkTraining,
-                  description: context.l10n.footworkDescription,
-                  color: Theme.of(context).colorScheme.primary,
-                  onTap: () => context.push<void>(const SetupScreen()),
-                ),
-                _buildFeatureCard(
-                  context,
-                  icon: Icons.messenger_outline_sharp,
-                  title: context.l10n.tacticalBoard,
-                  description: context.l10n.tacticalDescription,
-                  color: Theme.of(context).colorScheme.secondary,
-                  onTap: () => context.push<void>(const TacticalBoardScreen()),
-                ),
-                _buildFeatureCard(
-                  context,
-                  icon: Icons.school,
-                  title: context.l10n.learningHub,
-                  description: context.l10n.learningDescription,
-                  color: Theme.of(context).colorScheme.tertiary,
-                  onTap: () => context.push<void>(const LearningHubScreen()),
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

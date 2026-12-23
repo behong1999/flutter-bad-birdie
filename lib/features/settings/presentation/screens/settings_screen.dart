@@ -12,62 +12,68 @@ class SettingsScreen extends StatelessWidget {
     final settings = context.watch<AppSettings>();
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.settings), centerTitle: true),
-      body: ResponsiveCenter(
-        maxWidth: 560,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            _SectionHeader(context.l10n.appearance),
-            RadioGroup<ThemeMode>(
-              groupValue: settings.themeMode,
-              onChanged: (m) {
-                if (m != null) settings.setThemeMode(m);
-              },
-              child: Column(
-                children: [
-                  RadioListTile<ThemeMode>(
-                    title: Text(context.l10n.themeSystem),
-                    value: ThemeMode.system,
+      // ListView is full width so its scrollbar sits at the screen edge.
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        children: [
+          ResponsiveCenter(
+            maxWidth: 560,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _SectionHeader(context.l10n.appearance),
+                RadioGroup<ThemeMode>(
+                  groupValue: settings.themeMode,
+                  onChanged: (m) {
+                    if (m != null) settings.setThemeMode(m);
+                  },
+                  child: Column(
+                    children: [
+                      RadioListTile<ThemeMode>(
+                        title: Text(context.l10n.themeSystem),
+                        value: ThemeMode.system,
+                      ),
+                      RadioListTile<ThemeMode>(
+                        title: Text(context.l10n.themeLight),
+                        value: ThemeMode.light,
+                      ),
+                      RadioListTile<ThemeMode>(
+                        title: Text(context.l10n.themeDark),
+                        value: ThemeMode.dark,
+                      ),
+                    ],
                   ),
-                  RadioListTile<ThemeMode>(
-                    title: Text(context.l10n.themeLight),
-                    value: ThemeMode.light,
+                ),
+                const Divider(height: 32),
+                _SectionHeader(context.l10n.language),
+                RadioGroup<Locale?>(
+                  groupValue: settings.locale,
+                  onChanged: settings.setLocale,
+                  child: Column(
+                    children: [
+                      RadioListTile<Locale?>(
+                        title: Text(context.l10n.themeSystem),
+                        value: null,
+                      ),
+                      const RadioListTile<Locale?>(
+                        title: Text('English'),
+                        value: Locale('en'),
+                      ),
+                      const RadioListTile<Locale?>(
+                        title: Text('Deutsch'),
+                        value: Locale('de'),
+                      ),
+                      const RadioListTile<Locale?>(
+                        title: Text('Tiếng Việt'),
+                        value: Locale('vi'),
+                      ),
+                    ],
                   ),
-                  RadioListTile<ThemeMode>(
-                    title: Text(context.l10n.themeDark),
-                    value: ThemeMode.dark,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const Divider(height: 32),
-            _SectionHeader(context.l10n.language),
-            RadioGroup<Locale?>(
-              groupValue: settings.locale,
-              onChanged: settings.setLocale,
-              child: Column(
-                children: [
-                  RadioListTile<Locale?>(
-                    title: Text(context.l10n.themeSystem),
-                    value: null,
-                  ),
-                  const RadioListTile<Locale?>(
-                    title: Text('English'),
-                    value: Locale('en'),
-                  ),
-                  const RadioListTile<Locale?>(
-                    title: Text('Deutsch'),
-                    value: Locale('de'),
-                  ),
-                  const RadioListTile<Locale?>(
-                    title: Text('Tiếng Việt'),
-                    value: Locale('vi'),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
