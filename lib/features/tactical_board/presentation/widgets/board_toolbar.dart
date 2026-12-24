@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/models/board_tool.dart';
 import 'board_tool_icon.dart';
@@ -73,29 +74,10 @@ class BoardToolbar extends StatelessWidget {
               const SizedBox(width: 4),
               // Color palette
               Expanded(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: strokeColors.map((color) {
-                    final active = color.toARGB32() == activeColor.toARGB32();
-                    return GestureDetector(
-                      onTap: () => onColorSelected(color),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width: active ? 22 : 16,
-                        height: active ? 22 : 16,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: color,
-                          border: active
-                              ? Border.all(color: cs.primary, width: 2.5)
-                              : Border.all(
-                                  color: cs.outline.withValues(alpha: 0.4),
-                                ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                child: _ColorPalette(
+                  colors: strokeColors,
+                  activeColor: activeColor,
+                  onColorSelected: onColorSelected,
                 ),
               ),
               const SizedBox(width: 4),
@@ -127,6 +109,107 @@ class BoardToolbar extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ColorPalette extends StatelessWidget {
+  const _ColorPalette({
+    required this.colors,
+    required this.activeColor,
+    required this.onColorSelected,
+  });
+
+  final List<Color> colors;
+  final Color activeColor;
+  final ValueChanged<Color> onColorSelected;
+
+  static const _swatchSize = 16.0;
+  static const _activeSwatchSize = 22.0;
+  static const _swatchMargin = 4.0;
+
+  bool _isActive(Color color) => color.toARGB32() == activeColor.toARGB32();
+
+  @override
+  Widget build(BuildContext context) {
+    final inlineWidth =
+        colors.length * (_swatchSize + 2 * _swatchMargin) +
+        (_activeSwatchSize - _swatchSize);
+
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth >= inlineWidth
+          ? _buildInline()
+          : _buildMenu(context),
+    );
+  }
+
+  Widget _buildInline() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final color in colors)
+          GestureDetector(
+            onTap: () => onColorSelected(color),
+            child: _Swatch(
+              color: color,
+              active: _isActive(color),
+              margin: _swatchMargin,
+            ),
+          ),
+      ],
+    );
+  }
+
+  // Narrow toolbars cannot fit every swatch, so show the active one as a menu.
+  Widget _buildMenu(BuildContext context) {
+    return Center(
+      child: MenuAnchor(
+        menuChildren: [
+          for (final color in colors)
+            MenuItemButton(
+              onPressed: () => onColorSelected(color),
+              child: _Swatch(color: color, active: _isActive(color)),
+            ),
+        ],
+        builder: (context, controller, _) => IconButton(
+          constraints: BoardToolbar._buttonConstraints,
+          padding: BoardToolbar._buttonPadding,
+          tooltip: context.l10n.tacticalBoardHelpColorsTitle,
+          onPressed: () =>
+              controller.isOpen ? controller.close() : controller.open(),
+          icon: _Swatch(color: activeColor, active: true),
+        ),
+      ),
+    );
+  }
+}
+
+class _Swatch extends StatelessWidget {
+  const _Swatch({required this.color, required this.active, this.margin = 0});
+
+  final Color color;
+  final bool active;
+  final double margin;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final size = active
+        ? _ColorPalette._activeSwatchSize
+        : _ColorPalette._swatchSize;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      margin: EdgeInsets.symmetric(horizontal: margin),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        border: active
+            ? Border.all(color: cs.primary, width: 2.5)
+            : Border.all(color: cs.outline.withValues(alpha: 0.4)),
       ),
     );
   }
