@@ -488,4 +488,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try again';
+
+  @override
+  String get matchRhythmPreset => 'Match rhythm';
+
+  @override
+  String get matchRhythmDescription =>
+      'Short rallies with rest between them, like a real match.';
+
+  @override
+  String get recommended => 'Recommended';
 }

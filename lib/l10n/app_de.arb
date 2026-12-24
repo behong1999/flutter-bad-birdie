@@ -141,5 +141,8 @@
   "subtitlesAvailable": "Untertitel vom Ersteller: {languages}",
   "linkOpenFailed": "Der Link konnte nicht geöffnet werden.",
   "learningHubLoadFailed": "Die Videos konnten nicht geladen werden.",
-  "tryAgain": "Erneut versuchen"
+  "tryAgain": "Erneut versuchen",
+  "matchRhythmPreset": "Spielrhythmus",
+  "matchRhythmDescription": "Kurze Ballwechsel mit Pausen dazwischen, wie in einem echten Spiel.",
+  "recommended": "Empfohlen"
 }

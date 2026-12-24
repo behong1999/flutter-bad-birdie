@@ -951,6 +951,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get tryAgain;
+
+  /// Built-in preset with match-like rally and rest times
+  ///
+  /// In en, this message translates to:
+  /// **'Match rhythm'**
+  String get matchRhythmPreset;
+
+  /// Explains the built-in Match rhythm preset
+  ///
+  /// In en, this message translates to:
+  /// **'Short rallies with rest between them, like a real match.'**
+  String get matchRhythmDescription;
+
+  /// Label above built-in recommended presets
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommended;
 }
 
 class _AppLocalizationsDelegate

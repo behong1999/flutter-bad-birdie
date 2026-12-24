@@ -487,4 +487,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tryAgain => 'Thử lại';
+
+  @override
+  String get matchRhythmPreset => 'Nhịp thi đấu';
+
+  @override
+  String get matchRhythmDescription =>
+      'Các pha cầu ngắn xen kẽ nghỉ, giống như một trận đấu thật.';
+
+  @override
+  String get recommended => 'Đề xuất';
 }

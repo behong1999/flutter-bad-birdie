@@ -562,5 +562,11 @@
   "learningHubLoadFailed": "Could not load the videos.",
   "@learningHubLoadFailed": { "description": "Learning Hub error when the resource list fails to load" },
   "tryAgain": "Try again",
-  "@tryAgain": { "description": "Button that retries a failed action" }
+  "@tryAgain": { "description": "Button that retries a failed action" },
+  "matchRhythmPreset": "Match rhythm",
+  "@matchRhythmPreset": { "description": "Built-in preset with match-like rally and rest times" },
+  "matchRhythmDescription": "Short rallies with rest between them, like a real match.",
+  "@matchRhythmDescription": { "description": "Explains the built-in Match rhythm preset" },
+  "recommended": "Recommended",
+  "@recommended": { "description": "Label above built-in recommended presets" }
 }

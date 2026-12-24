@@ -492,4 +492,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tryAgain => 'Erneut versuchen';
+
+  @override
+  String get matchRhythmPreset => 'Spielrhythmus';
+
+  @override
+  String get matchRhythmDescription =>
+      'Kurze Ballwechsel mit Pausen dazwischen, wie in einem echten Spiel.';
+
+  @override
+  String get recommended => 'Empfohlen';
 }

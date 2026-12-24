@@ -141,5 +141,8 @@
   "subtitlesAvailable": "Phụ đề do tác giả cung cấp: {languages}",
   "linkOpenFailed": "Không thể mở liên kết.",
   "learningHubLoadFailed": "Không thể tải danh sách video.",
-  "tryAgain": "Thử lại"
+  "tryAgain": "Thử lại",
+  "matchRhythmPreset": "Nhịp thi đấu",
+  "matchRhythmDescription": "Các pha cầu ngắn xen kẽ nghỉ, giống như một trận đấu thật.",
+  "recommended": "Đề xuất"
 }

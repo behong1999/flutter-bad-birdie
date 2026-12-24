@@ -12,6 +12,7 @@ import '../../../learning_hub/domain/learning_resource.dart';
 import '../../../learning_hub/presentation/screens/learning_hub_screen.dart';
 import '../../data/preset_repository.dart';
 import '../../domain/enums/shot_type.dart';
+import '../../domain/match_rhythm.dart';
 import '../../domain/training_preset.dart';
 import '../widgets/circular_stat.dart';
 import '../widgets/preset_list_sheet.dart';
@@ -68,6 +69,14 @@ class _SetupScreenState extends State<SetupScreen> {
     speed = preset.speed.clamp(1.0, 4.0);
     rest = preset.restSeconds.toDouble();
     useRingtone = preset.useRingtone;
+  }
+
+  // Timing only: the user's corners, shots and cue type stay as chosen.
+  void _applyMatchRhythm() {
+    sets = matchRhythmSets.toDouble();
+    shots = matchRhythmShotsPerSet.toDouble();
+    speed = matchRhythmSpeed;
+    rest = matchRhythmRestSeconds.toDouble();
   }
 
   @override
@@ -325,7 +334,7 @@ class _SetupScreenState extends State<SetupScreen> {
       ),
       style: TextStyle(
         color: Theme.of(context).colorScheme.primary,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.bold,
       ),
     );
   }
@@ -523,6 +532,9 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   void _showHelp() {
+    final boldLabel = Theme.of(
+      context,
+    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold);
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -539,7 +551,10 @@ class _SetupScreenState extends State<SetupScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: TextButton.icon(
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    textStyle: boldLabel,
+                  ),
                   onPressed: () {
                     Navigator.pop(ctx);
                     context.openExternalUrl(_splitStepVideoUrl);
@@ -583,6 +598,7 @@ class _SetupScreenState extends State<SetupScreen> {
         ),
         actions: [
           TextButton(
+            style: TextButton.styleFrom(textStyle: boldLabel),
             onPressed: () {
               Navigator.pop(ctx);
               context.push<void>(
@@ -593,7 +609,8 @@ class _SetupScreenState extends State<SetupScreen> {
             },
             child: Text(context.l10n.moreFootworkVideos),
           ),
-          TextButton(
+          FilledButton(
+            style: FilledButton.styleFrom(textStyle: boldLabel),
             onPressed: () => Navigator.pop(ctx),
             child: Text(context.l10n.gotIt),
           ),
@@ -675,11 +692,18 @@ class _SetupScreenState extends State<SetupScreen> {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      constraints: BoxConstraints.tightFor(
+        height: MediaQuery.sizeOf(context).height / 2,
+      ),
       builder: (ctx) => PresetListSheet(
         presets: _presets,
         onSelect: (p) {
           Navigator.of(ctx).pop();
           setState(() => _applyPresetValues(p));
+        },
+        onSelectMatchRhythm: () {
+          Navigator.of(ctx).pop();
+          setState(_applyMatchRhythm);
         },
         onDelete: (p) async {
           await _repository.deletePreset(p.id);

@@ -73,7 +73,12 @@ class TacticalBoardHelpDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        TextButton(
+        FilledButton(
+          style: FilledButton.styleFrom(
+            textStyle: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
+          ),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.gotIt),
         ),
